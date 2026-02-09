@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Luis Romeo<br>Segura</h1>
+      <p>
+        Game Developer, Rapper, Poet<br>
+        Working at the intersection of systems,<br>
+        sounds and narrative
+      </p>
+    </div>
+
+    <div class="hero-avatar">
+      <svg viewBox="0 0 300 220">
+        <defs>
+          <pattern id="noise" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#cfcaf3" />
+          </pattern>
+        </defs>
+        <path d="
+        M150 8
+        C220 20, 300 70, 235 130
+        C215 185, 170 215, 150 200
+        C130 215, 85 185, 65 130
+        C0 70, 80 20, 150 8Z" fill="url(#noise)" />
+      </svg>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="active">Projects</button>
+    <a href="https://vatomalo.github.io/CV/" target="_blank" class="cv-link">CV</a>
+  </nav>
+
+
+  <section class="projects">
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

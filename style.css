@@ -1,0 +1,168 @@
+:root {
+  --bg: #000000;        /* Black background */
+  --text: #ffffff;      /* Bright red text */
+  --muted: #ffffff;     /* Muted red for secondary text */
+  --accent: #330000;    /* Dark red for cards */
+}
+
+/* -------------------
+   Global Styles
+------------------- */
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* -------------------
+   GRID OVERLAY
+------------------- */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Let clicks pass through */
+  background-image:
+    linear-gradient(var(--muted) 1px, transparent 1px),
+    linear-gradient(90deg, var(--muted) 1px, transparent 1px);
+  background-size: 40px 40px; /* Grid size */
+  opacity: 0.08;
+  z-index: 0;
+}
+
+/* -------------------
+   HERO SECTION
+------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  max-width: 1200px;
+  margin: 80px auto;
+  gap: 40px;
+  position: relative;
+  z-index: 1; /* Above grid */
+}
+
+.hero-text h1 {
+  font-size: 56px;
+  font-weight: 800;
+  margin: 0 0 24px;
+  color: var(--text);
+}
+
+.hero-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Avatar / Butterfly */
+.hero-avatar {
+  width: 300px;
+}
+
+.hero-avatar svg {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+/* -------------------
+   NAV / TABS
+------------------- */
+.tabs {
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  margin: 60px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  position: relative;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.tabs button.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 3px;
+  background: var(--text);
+}
+
+.tabs button:hover {
+  color: #ff4d4d;
+}
+
+/* -------------------
+   PROJECT CARDS
+------------------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  height: 140px;
+  background: var(--accent);
+  border-radius: 6px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: #ff3333;
+  box-shadow: 0 20px 40px rgba(255,26,26,0.4);
+}
+
+.cv-link {
+  font-size: 28px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.cv-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 3px;
+  background: var(--text);
+  transition: width 0.3s ease;
+}
+
+.cv-link:hover::after {
+  width: 100%;
+}
+
+
